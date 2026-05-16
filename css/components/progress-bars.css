@@ -1,0 +1,142 @@
+/* Progress Bar Component System */
+
+.progress {
+  width: 100%;
+  height: var(--spacing-2);
+  background-color: var(--color-progress-bg);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  background-color: var(--color-progress-fill);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+/* Sizes */
+.progress--sm {
+  height: 6px;
+}
+
+.progress--lg {
+  height: var(--spacing-3);
+}
+
+.progress--xl {
+  height: var(--spacing-4);
+}
+
+/* Animated shimmer */
+.progress--animated .progress__bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress--animated .progress__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+  animation: progress-shimmer 1.5s infinite;
+}
+
+@keyframes progress-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Color variants */
+.progress--primary .progress__bar {
+  background-color: var(--color-primary);
+}
+
+.progress--success .progress__bar {
+  background-color: var(--color-success);
+}
+
+.progress--warning .progress__bar {
+  background-color: var(--color-warning);
+}
+
+.progress--error .progress__bar {
+  background-color: var(--color-error);
+}
+
+/* XP Progress Bar */
+.progress--xp {
+  height: var(--spacing-3);
+}
+
+.progress--xp .progress__bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
+}
+
+.progress--xp .progress__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Mastery Progress Bar (Dual) */
+.progress--mastery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.progress--mastery .progress__session {
+  height: 6px;
+  background-color: var(--color-progress-bg);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress--mastery .progress__session-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.progress--mastery .progress__mastery-dots {
+  display: flex;
+  gap: var(--spacing-1);
+  justify-content: center;
+}
+
+.progress--mastery .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-progress-bg);
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.progress--mastery .dot.mastered {
+  background-color: var(--color-mastered);
+}
+
+.progress--mastery .dot.learning {
+  background-color: var(--color-learning);
+}
+
+.progress--mastery .dot.new {
+  background-color: var(--color-new);
+}

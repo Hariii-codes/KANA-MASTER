@@ -1,0 +1,140 @@
+/* Game HUD Components */
+
+/* Lives Display */
+.lives {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.lives__heart {
+  font-size: var(--font-size-2xl);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.lives__heart--full {
+  color: var(--color-life-full);
+  filter: drop-shadow(0 0 4px var(--color-life-full));
+}
+
+.lives__heart--empty {
+  color: var(--color-life-empty);
+  opacity: 0.3;
+}
+
+.lives__heart--lost {
+  animation: heart-break 0.5s var(--ease-bounce);
+}
+
+@keyframes heart-break {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(0); }
+}
+
+/* Combo Display */
+.combo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.combo__count {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-combo-3x);
+  text-shadow: 0 0 20px currentColor;
+  animation: combo-pulse 0.3s var(--ease-bounce);
+}
+
+.combo__multiplier {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* Combo tiers */
+.combo--1x .combo__count { color: var(--color-combo-1x); }
+.combo--2x .combo__count { color: var(--color-combo-2x); }
+.combo--3x .combo__count { color: var(--color-combo-3x); }
+.combo--4x .combo__count { color: var(--color-combo-4x); }
+.combo--5x .combo__count {
+  color: var(--color-combo-5x);
+  animation: ultra-combo 0.4s var(--ease-spring);
+}
+
+@keyframes combo-pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ultra-combo {
+  0%   { transform: scale(1) rotate(0deg); }
+  30%  { transform: scale(1.3) rotate(-5deg); }
+  60%  { transform: scale(1.3) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Score Display */
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-1);
+}
+
+.score__value {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.score__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Score change animation (added via JS) */
+.score__change {
+  position: absolute;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  animation: score-float 1s var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.score__change--positive {
+  color: var(--color-success);
+}
+
+.score__change--negative {
+  color: var(--color-error);
+}
+
+@keyframes score-float {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  50%  { opacity: 1; transform: translateY(-30px) scale(1.2); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.9); }
+}
+
+/* Responsive */
+@media (max-width: 639px) {
+  .lives__heart {
+    font-size: var(--font-size-xl);
+  }
+
+  .combo__count {
+    font-size: var(--font-size-3xl);
+  }
+
+  .score__value {
+    font-size: var(--font-size-2xl);
+  }
+}

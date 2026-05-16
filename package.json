@@ -1,0 +1,29 @@
+{
+  "name": "kana-master",
+  "version": "1.0.0",
+  "description": "Learn Japanese through arcade-style games and memorable mnemonics",
+  "main": "js/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000",
+    "test": "echo \"Run tests with: npm run test:unit\"",
+    "lint": "echo \"Linting not configured yet\"",
+    "build": "echo \"Build process not configured yet\""
+  },
+  "keywords": [
+    "japanese",
+    "learning",
+    "game",
+    "education",
+    "mnemonics"
+  ],
+  "author": "Kana Master Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/kana-master"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

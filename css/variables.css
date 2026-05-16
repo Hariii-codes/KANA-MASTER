@@ -1,0 +1,165 @@
+/* CSS Custom Properties - Kana Master Design System v2 */
+
+:root {
+  /* ── BRAND COLORS ──────────────────────────────── */
+  --color-primary:        #FFB7C5;
+  --color-primary-light:  #FFD4DC;
+  --color-primary-dark:   #FF9AAB;
+
+  --color-secondary:      #87CEEB;
+  --color-secondary-light:#B5DDF0;
+  --color-secondary-dark: #6BC0DE;
+
+  --color-accent:         #FF69B4;
+  --color-accent-glow:    rgba(255, 105, 180, 0.5);
+
+  /* ── NEUTRAL COLORS ────────────────────────────── */
+  --color-bg-primary:     #FFF5F7;
+  --color-bg-secondary:   #FFFFFF;
+  --color-bg-tertiary:    #F5F5F5;
+  --color-bg-overlay:     rgba(0, 0, 0, 0.5);
+
+  --color-text-primary:   #4A4A4A;
+  --color-text-secondary: #8A8A8A;
+  --color-text-tertiary:  #BDBDBD;
+  --color-text-inverse:   #FFFFFF;
+
+  --color-border:         rgba(0, 0, 0, 0.1);
+  --color-divider:        rgba(0, 0, 0, 0.05);
+
+  /* ── SEMANTIC COLORS ────────────────────────────── */
+  --color-success:        #4CAF50;
+  --color-success-light:  #81C784;
+  --color-success-bg:     #F0FFF1;
+
+  --color-error:          #F44336;
+  --color-error-light:    #E57373;
+  --color-error-bg:       #FFF0F0;
+
+  --color-warning:        #FF9800;
+  --color-warning-light:  #FFB74D;
+  --color-warning-bg:     #FFF8F0;
+
+  --color-info:           #2196F3;
+  --color-info-bg:        #F0F8FF;
+
+  /* ── LEARNING STATE COLORS ──────────────────────── */
+  --color-mastered:       #4CAF50;
+  --color-learning:       #FF9800;
+  --color-new:            #2196F3;
+  --color-hint:           #9C27B0;
+  --color-stroke:         #E91E63;
+
+  /* ── GAME COLORS ────────────────────────────────── */
+  --color-life-full:      #FF6B6B;
+  --color-life-empty:     #E0E0E0;
+
+  --color-combo-1x:       #FFFFFF;
+  --color-combo-2x:       #FFD700;
+  --color-combo-3x:       #FF69B4;
+  --color-combo-4x:       #00BFFF;
+  --color-combo-5x:       #FF4500;
+
+  --color-progress-bg:    rgba(0, 0, 0, 0.1);
+  --color-progress-fill:  var(--color-primary);
+
+  /* ── TYPOGRAPHY ─────────────────────────────────── */
+  --font-family-display:  'Dela Gothic One', sans-serif;
+  --font-family-primary:  'Noto Sans JP', sans-serif;
+  --font-family-japanese: 'Noto Sans JP', sans-serif;
+  --font-family-mono:     'Roboto Mono', monospace;
+
+  --font-size-xs:   0.75rem;   /* 12px */
+  --font-size-sm:   0.875rem;  /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg:   1.125rem;  /* 18px */
+  --font-size-xl:   1.25rem;   /* 20px */
+  --font-size-2xl:  1.5rem;    /* 24px */
+  --font-size-3xl:  2rem;      /* 32px */
+  --font-size-4xl:  2.5rem;    /* 40px */
+  --font-size-5xl:  3rem;      /* 48px */
+  --font-size-6xl:  4rem;      /* 64px */
+  --font-size-7xl:  5rem;      /* 80px */
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-black:    900;
+
+  --line-height-tight:   1.25;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ── SPACING (8px base unit) ──────────────────────── */
+  --spacing-0:  0;
+  --spacing-1:  0.25rem;   /* 4px */
+  --spacing-2:  0.5rem;    /* 8px */
+  --spacing-3:  0.75rem;   /* 12px */
+  --spacing-4:  1rem;      /* 16px */
+  --spacing-5:  1.25rem;   /* 20px */
+  --spacing-6:  1.5rem;    /* 24px */
+  --spacing-8:  2rem;      /* 32px */
+  --spacing-10: 2.5rem;    /* 40px */
+  --spacing-12: 3rem;      /* 48px */
+  --spacing-16: 4rem;      /* 64px */
+  --spacing-20: 5rem;      /* 80px */
+  --spacing-24: 6rem;      /* 96px */
+
+  /* ── BORDER RADIUS ───────────────────────────────── */
+  --radius-sm:   0.5rem;    /* 8px */
+  --radius-md:   0.75rem;   /* 12px */
+  --radius-lg:   1rem;      /* 16px */
+  --radius-xl:   1.5rem;    /* 24px */
+  --radius-2xl:  2rem;      /* 32px */
+  --radius-full: 9999px;
+
+  /* ── SHADOWS ─────────────────────────────────────── */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 6px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:  0 10px 20px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-xl:  0 20px 40px rgba(0,0,0,0.12);
+
+  /* Colored feedback shadows */
+  --shadow-correct: 0 0 0 3px var(--color-success), 0 8px 20px rgba(76,175,80,0.3);
+  --shadow-wrong:   0 0 0 3px var(--color-error),   0 8px 20px rgba(244,67,54,0.3);
+  --shadow-hint:    0 0 0 3px var(--color-hint),    0 8px 20px rgba(156,39,176,0.25);
+
+  --shadow-glow-sm: 0 0 10px var(--color-accent-glow);
+  --shadow-glow-md: 0 0 20px var(--color-accent-glow);
+  --shadow-glow-lg: 0 0 30px var(--color-accent-glow);
+
+  /* ── ANIMATION ───────────────────────────────────── */
+  --duration-instant: 80ms;
+  --duration-fast:    150ms;
+  --duration-normal:  300ms;
+  --duration-slow:    500ms;
+  --duration-slower:  800ms;
+
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-elastic: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── LAYOUT ───────────────────────────────────────── */
+  --max-width-xs:   20rem;    /* 320px */
+  --max-width-sm:   24rem;    /* 384px */
+  --max-width-md:   28rem;    /* 448px */
+  --max-width-lg:   32rem;    /* 512px */
+  --max-width-xl:   48rem;    /* 768px */
+  --max-width-2xl:  64rem;    /* 1024px */
+  --max-width-full: 100%;
+
+  /* ── Z-INDEX SCALE ────────────────────────────────── */
+  --z-base:            0;
+  --z-dropdown:      100;
+  --z-sticky:        200;
+  --z-fixed:         300;
+  --z-modal-backdrop:400;
+  --z-modal:         500;
+  --z-popover:       600;
+  --z-tooltip:       700;
+  --z-celebration:   800;
+}

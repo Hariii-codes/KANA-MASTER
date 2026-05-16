@@ -1,0 +1,191 @@
+/* Card Component System */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-6);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.card--interactive {
+  cursor: pointer;
+}
+
+.card--interactive:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.card--interactive:active {
+  transform: translateY(-2px);
+}
+
+/* Card sections */
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.card__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.card__body {
+  flex: 1;
+  margin-bottom: var(--spacing-4);
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+/* Game Card */
+.card--game {
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-secondary) 0%,
+    var(--color-bg-primary) 100%
+  );
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+}
+
+.card--game::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--theme-texture);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.card--game > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card--game:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.card--game .card__footer {
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--color-divider);
+}
+
+/* Locked Card */
+.card--locked {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.card--locked::after {
+  content: '🔒';
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  font-size: var(--font-size-2xl);
+  z-index: 2;
+}
+
+/* Kana Question Card */
+.card--kana {
+  align-items: center;
+  text-align: center;
+  padding: var(--spacing-10) var(--spacing-12);
+  border-radius: var(--radius-2xl);
+  border: 2px solid var(--color-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.card--kana::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 60% 40%,
+    var(--color-primary-light) 0%,
+    transparent 60%
+  );
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Kana card feedback states */
+.card--kana.state-correct {
+  border-color: var(--color-success);
+  box-shadow: var(--shadow-correct);
+  animation: card-correct var(--duration-slow) var(--ease-spring);
+}
+
+.card--kana.state-wrong {
+  border-color: var(--color-error);
+  box-shadow: var(--shadow-wrong);
+  animation: shake var(--duration-slow) var(--ease-out);
+}
+
+@keyframes card-correct {
+  0%   { transform: scale(1) rotate(0deg); }
+  25%  { transform: scale(1.06) rotate(-1deg); }
+  50%  { transform: scale(1.06) rotate(1deg); }
+  75%  { transform: scale(1.02) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Feedback Panel */
+.card--feedback {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4) var(--spacing-5);
+  animation: slideInUp var(--duration-normal) var(--ease-spring);
+}
+
+.card--feedback.state-correct {
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-light);
+}
+
+.card--feedback.state-wrong {
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-light);
+}
+
+.card--feedback.state-hint {
+  background: rgba(156,39,176,0.06);
+  border: 1px solid rgba(156,39,176,0.25);
+}
+
+.card__feedback-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-2);
+}
+
+.card__feedback-body {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}

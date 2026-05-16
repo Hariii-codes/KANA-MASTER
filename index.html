@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sakura-day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kana Master - Learn Japanese through arcade-style games and memorable mnemonics">
+  <meta name="theme-color" content="#FFB7C5">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/progress-bars.css">
+  <link rel="stylesheet" href="css/components/game-hud.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Theme (default: Sakura Day) -->
+  <link id="theme-stylesheet" rel="stylesheet" href="css/themes/sakura-day.css">
+
+  <title>Kana Master - Learn Japanese Through Play</title>
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-screen__content">
+        <h1 class="loading-screen__title">Kana Master</h1>
+        <div class="loading-screen__spinner"></div>
+        <p class="loading-screen__text">Loading...</p>
+      </div>
+    </div>
+
+    <!-- Main Hub (shown after loading) -->
+    <div id="hub" class="hub hidden">
+      <header class="hub__header">
+        <h1 class="hub__title">Kana Master</h1>
+        <p class="hub__subtitle">Learn Japanese Through Play</p>
+
+        <!-- Player Stats -->
+        <div class="hub__stats">
+          <div class="stat-card">
+            <div class="stat-card__icon">🔥</div>
+            <div class="stat-card__content">
+              <div class="stat-card__label">Streak</div>
+              <div class="stat-card__value" id="streak-value">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">⭐</div>
+            <div class="stat-card__content">
+              <div class="stat-card__label">Level</div>
+              <div class="stat-card__value" id="level-value">1</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">💰</div>
+            <div class="stat-card__content">
+              <div class="stat-card__label">Coins</div>
+              <div class="stat-card__value" id="coins-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- XP Progress -->
+        <div class="progress progress--xp progress--animated">
+          <div class="progress__label">
+            <span>Level <span id="xp-level">1</span></span>
+            <span id="xp-text">0 / 200 XP</span>
+          </div>
+          <div class="progress__bar" id="xp-bar" style="width: 0%"></div>
+        </div>
+      </header>
+
+      <main class="hub__content">
+        <!-- Today's Games Section -->
+        <section class="hub__section">
+          <h2 class="hub__section-title">Today's Games</h2>
+          <div class="game-grid">
+            <!-- Falling Kana -->
+            <div class="card card--game" data-game="falling-kana">
+              <div class="card__header">
+                <h3 class="card__title">Falling Kana</h3>
+                <span class="card__subtitle">Type to destroy!</span>
+              </div>
+              <div class="card__body">
+                <div class="game-preview game-preview--falling">
+                  <span class="game-preview__char">あ</span>
+                  <span class="game-preview__char">か</span>
+                  <span class="game-preview__char">さ</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <div class="game-stats">
+                  <span class="game-stats__item">⭐ <span id="falling-kana-best">0</span></span>
+                  <span class="game-stats__item">🎮 <span id="falling-kana-played">0</span></span>
+                </div>
+                <button class="btn btn--primary">Play</button>
+              </div>
+            </div>
+
+            <!-- Card Match -->
+            <div class="card card--game" data-game="card-match">
+              <div class="card__header">
+                <h3 class="card__title">Card Match</h3>
+                <span class="card__subtitle">Memory puzzle</span>
+              </div>
+              <div class="card__body">
+                <div class="game-preview game-preview--matching">
+                  <span class="game-preview__card">あ</span>
+                  <span class="game-preview__card">a</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <div class="game-stats">
+                  <span class="game-stats__item">⭐ <span id="card-match-best">0</span></span>
+                  <span class="game-stats__item">🎮 <span id="card-match-played">0</span></span>
+                </div>
+                <button class="btn btn--primary">Play</button>
+              </div>
+            </div>
+
+            <!-- Mnemonic Match -->
+            <div class="card card--game" data-game="mnemonic-match">
+              <div class="card__header">
+                <h3 class="card__title">Mnemonic Match</h3>
+                <span class="card__subtitle">Match hints to kana</span>
+              </div>
+              <div class="card__body">
+                <div class="game-preview game-preview--matching">
+                  <span class="game-preview__char">あ</span>
+                  <span class="game-preview__hint">💡 Ah!</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <div class="game-stats">
+                  <span class="game-stats__item">⭐ <span id="mnemonic-match-best">0</span></span>
+                  <span class="game-stats__item">🎮 <span id="mnemonic-match-played">0</span></span>
+                </div>
+                <button class="btn btn--primary">Play</button>
+              </div>
+            </div>
+
+            <!-- Sentence Builder -->
+            <div class="card card--game" data-game="sentence-builder">
+              <div class="card__header">
+                <h3 class="card__title">Sentence Builder</h3>
+                <span class="card__subtitle">Learn word order</span>
+              </div>
+              <div class="card__body">
+                <div class="game-preview game-preview--sentence">
+                  <span class="game-preview__word">私</span>
+                  <span class="game-preview__word">は</span>
+                  <span class="game-preview__word">学生</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <div class="game-stats">
+                  <span class="game-stats__item">⭐ <span id="sentence-builder-best">0</span></span>
+                  <span class="game-stats__item">🎮 <span id="sentence-builder-played">0</span></span>
+                </div>
+                <button class="btn btn--primary">Play</button>
+              </div>
+            </div>
+
+            <!-- Kanji Memory Lab -->
+            <div class="card card--game" data-game="kanji-memory-lab">
+              <div class="card__header">
+                <h3 class="card__title">Kanji Memory Lab</h3>
+                <span class="card__subtitle">Flashcard review</span>
+              </div>
+              <div class="card__body">
+                <div class="game-preview game-preview--kanji">
+                  <span class="game-preview__kanji">日</span>
+                  <span class="game-preview__reading">sun/day</span>
+                </div>
+              </div>
+              <div class="card__footer">
+                <div class="game-stats">
+                  <span class="game-stats__item">⭐ <span id="kanji-memory-lab-best">0</span></span>
+                  <span class="game-stats__item">🎮 <span id="kanji-memory-lab-played">0</span></span>
+                </div>
+                <button class="btn btn--primary">Play</button>
+              </div>
+            </div>
+
+            <!-- More games will be added as unlocked -->
+          </div>
+        </section>
+
+        <!-- Daily Challenges -->
+        <section class="hub__section">
+          <h2 class="hub__section-title">Daily Challenges</h2>
+          <div class="challenges-grid">
+            <div class="challenge-card">
+              <div class="challenge-card__header">
+                <span class="challenge-card__icon">🎯</span>
+                <h3 class="challenge-card__title">Play 3 Games</h3>
+              </div>
+              <div class="challenge-card__body">
+                <p class="challenge-card__desc">Complete any game 3 times</p>
+                <div class="progress progress--sm">
+                  <div class="progress__bar" style="width: 0%" id="challenge-1-progress"></div>
+                </div>
+              </div>
+              <div class="challenge-card__footer">
+                <span class="challenge-card__reward">+50 💰</span>
+                <span class="challenge-card__status" id="challenge-1-status">0/3</span>
+              </div>
+            </div>
+
+            <div class="challenge-card">
+              <div class="challenge-card__header">
+                <span class="challenge-card__icon">🔥</span>
+                <h3 class="challenge-card__title">Reach 1000 XP</h3>
+              </div>
+              <div class="challenge-card__body">
+                <p class="challenge-card__desc">Earn 1000 XP in any game</p>
+                <div class="progress progress--sm">
+                  <div class="progress__bar" style="width: 0%" id="challenge-2-progress"></div>
+                </div>
+              </div>
+              <div class="challenge-card__footer">
+                <span class="challenge-card__reward">+75 💰</span>
+                <span class="challenge-card__status" id="challenge-2-status">0/1000</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="hub__footer">
+        <button class="btn btn--ghost" id="theme-btn" title="Change Theme">
+          <span class="theme-icon">🌸</span>
+        </button>
+        <button class="btn btn--ghost" id="settings-btn" title="Settings">
+          ⚙️
+        </button>
+        <button class="btn btn--ghost" id="help-btn" title="Help">
+          ❓
+        </button>
+      </footer>
+    </div>
+
+    <!-- Game Screen (hidden by default) -->
+    <div id="game-screen" class="game-screen hidden">
+      <header class="game-screen__header">
+        <div class="game-header__left">
+          <button class="btn btn--ghost btn--icon" id="back-to-hub">
+            ←
+          </button>
+          <h2 class="game-title" id="current-game-title">Falling Kana</h2>
+        </div>
+
+        <div class="game-header__center">
+          <div class="combo" id="combo-display">
+            <span class="combo__count" id="combo-count">0</span>
+            <span class="combo__multiplier" id="combo-multiplier">1x</span>
+          </div>
+        </div>
+
+        <div class="game-header__right">
+          <div class="lives" id="lives-display">
+            <span class="lives__heart lives__heart--full">❤️</span>
+            <span class="lives__heart lives__heart--full">❤️</span>
+            <span class="lives__heart lives__heart--full">❤️</span>
+          </div>
+          <div class="score">
+            <span class="score__value" id="score-value">0</span>
+            <span class="score__label">SCORE</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-screen__main">
+        <canvas id="game-canvas"></canvas>
+      </main>
+
+      <footer class="game-screen__footer">
+        <button class="btn btn--ghost btn--icon" id="hint-btn" title="Show Hint (H)">
+          💡
+        </button>
+        <button class="btn btn--ghost btn--icon" id="pause-btn" title="Pause (P)">
+          ⏸️
+        </button>
+      </footer>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal hidden">
+      <div class="modal__backdrop"></div>
+      <div class="modal__content">
+        <h2 class="modal__title">Paused</h2>
+        <div class="modal__actions">
+          <button class="btn btn--primary" id="resume-btn">Resume</button>
+          <button class="btn btn--secondary" id="restart-btn">Restart</button>
+          <button class="btn btn--ghost" id="quit-btn">Quit to Hub</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hint-modal" class="modal hidden">
+      <div class="modal__backdrop"></div>
+      <div class="modal__content modal__content--hint">
+        <div class="hint-card">
+          <h3 class="hint-card__title">💡 Hint</h3>
+          <div class="hint-card__body" id="hint-content">
+            <!-- Hint content will be injected here -->
+          </div>
+          <div class="hint-card__footer">
+            <span class="hint-cost" id="hint-cost">Cost: 5 coins</span>
+            <button class="btn btn--primary" id="accept-hint-btn">Got it!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

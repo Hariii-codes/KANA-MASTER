@@ -1,0 +1,228 @@
+/* Animation Library */
+
+/* ===== ENTRANCE ANIMATIONS ===== */
+.fade-in {
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.fade-out {
+  animation: fadeOut var(--duration-normal) var(--ease-out);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.slide-in-up {
+  animation: slideInUp var(--duration-normal) var(--ease-spring);
+}
+
+.slide-in-down {
+  animation: slideInDown var(--duration-normal) var(--ease-spring);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scale-in {
+  animation: scaleIn var(--duration-normal) var(--ease-spring);
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== FEEDBACK ANIMATIONS ===== */
+.shake {
+  animation: shake 0.5s var(--ease-out);
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  10%,30%,50%,70%,90% { transform: translateX(-8px); }
+  20%,40%,60%,80%     { transform: translateX(8px); }
+}
+
+.bounce {
+  animation: bounce 0.5s var(--ease-spring);
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-20px); }
+}
+
+/* ===== AMBIENT ANIMATIONS ===== */
+.pulse {
+  animation: pulse 1s var(--ease-in-out) infinite;
+}
+
+@keyframes pulse {
+  0%,100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+}
+
+.glow {
+  animation: glow 1.5s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px var(--color-accent-glow);
+  }
+  to {
+    box-shadow: 0 0 20px var(--color-accent-glow),
+                0 0 30px var(--color-accent-glow);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===== CELEBRATION ANIMATIONS ===== */
+/* Particle burst (triggered via JS) */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: var(--radius-full);
+  animation: particle-burst var(--duration-slower) var(--ease-out) forwards;
+}
+
+@keyframes particle-burst {
+  0%   {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Level up banner */
+.levelup-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-celebration);
+  animation:
+    levelup-in  0.4s var(--ease-spring) forwards,
+    levelup-out 0.4s var(--ease-in) 1.8s forwards;
+}
+
+@keyframes levelup-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes levelup-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -60%) scale(1.05);
+  }
+}
+
+/* Streak fire effect */
+.streak-fire {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-warning);
+}
+
+.streak-fire__icon {
+  animation: fire-flicker 0.6s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes fire-flicker {
+  from {
+    transform: scale(1)    rotate(-3deg);
+  }
+  to {
+    transform: scale(1.15) rotate(3deg);
+  }
+}
+
+/* ===== UTILITY ANIMATIONS ===== */
+/* Float animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Loading spinner */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

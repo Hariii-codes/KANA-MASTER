@@ -1,0 +1,26 @@
+/* Onsen Theme - Warm Steamy */
+:root {
+  --color-primary:       #4682B4;
+  --color-primary-light: #7AA6CC;
+  --color-primary-dark:  #326B94;
+
+  --color-secondary:     #DEB887;
+  --color-secondary-light:#EBD0B8;
+  --color-secondary-dark: #C9A36D;
+
+  --color-accent:        #CD853F;
+  --color-accent-glow:   rgba(205,133,63,0.4);
+
+  --color-bg-primary:    #E6F3FF;
+  --color-bg-secondary:  #FAFAFA;
+
+  --color-text-primary:  #2C3E50;
+  --color-text-secondary:#7F8C8D;
+
+  --shadow-glow-sm: 0 0 20px rgba(70,130,180,0.2);
+  --shadow-glow-md: 0 0 30px rgba(70,130,180,0.3);
+  --shadow-glow-lg: 0 0 40px rgba(70,130,180,0.4);
+
+  /* Misty steam pattern */
+  --theme-texture: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234682B4' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+}
